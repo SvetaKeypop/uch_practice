@@ -1,0 +1,49 @@
+digraph fifo {
+  graph [charset="UTF-8", bgcolor="white", pad="0.24", nodesep="0.38", ranksep="0.34", fontname="Arial", fontsize=19, labelloc=t, label="Подбор партий по FIFO"];
+  node [shape=box, style=filled, color="#466578", fillcolor="#eef4f8", fontcolor="#173244", fontname="Arial", fontsize=12, margin="0.12,0.08"];
+  edge [color="#516a7b", fontcolor="#3e586b", fontname="Arial", fontsize=10, arrowsize=0.66];
+
+  start [shape=oval, label="Снимок и распоряжение"];
+  request [shape=diamond, label="Распоряжение\nкорректно?"];
+  quantity [shape=diamond, label="Количество\nвалидно?"];
+  mode [shape=diamond, label="Режим FIFO?"];
+  filter [label="Проверить снимок и строки\nОставить строки по клиенту, договору и артикулу\nСуммировать доступное количество"];
+  snapshot [shape=diamond, label="Снимок\nкорректен?"];
+  enough [shape=diamond, label="Доступно ≥\nзапрошено?"];
+  sort [label="Упорядочить по времени приёмки,\nID партии и ID ячейки"];
+  plan [label="Начать пустой лист\nОсталось = запрошено"];
+  remaining [shape=diamond, label="Осталось > 0?"];
+  consume [label="Взять минимум остатка строки и потребности\nДобавить строку и уменьшить потребность"];
+  ok [shape=oval, label="ok\nУпорядоченный лист отбора", color="#327568", fillcolor="#eaf5f0", fontcolor="#285e56"];
+
+  node [shape=oval, color="#a35b3e", fillcolor="#fcf1eb", fontcolor="#813e25"];
+  bad_request [label="invalid_request"];
+  bad_quantity [label="invalid_quantity"];
+  bad_mode [label="unsupported_mode"];
+  bad_snapshot [label="invalid_snapshot"];
+  shortage [label="insufficient_stock\nДоступно и не хватает"];
+
+  start -> request;
+  request -> quantity [label="да"];
+  quantity -> mode [label="да"];
+  mode -> filter [label="да"];
+  filter -> snapshot;
+  snapshot -> enough [label="да"];
+  enough -> sort [label="да"];
+  sort -> plan -> remaining;
+  remaining -> consume [label="да"];
+  consume -> remaining [constraint=false];
+  remaining -> ok [label="нет"];
+
+  { rank=same; request; bad_request; }
+  { rank=same; quantity; bad_quantity; }
+  { rank=same; mode; bad_mode; }
+  { rank=same; snapshot; bad_snapshot; }
+  { rank=same; enough; shortage; }
+  { rank=same; remaining; ok; }
+  request -> bad_request [label="нет"];
+  quantity -> bad_quantity [label="нет"];
+  mode -> bad_mode [label="нет"];
+  snapshot -> bad_snapshot [label="нет"];
+  enough -> shortage [label="нет"];
+}

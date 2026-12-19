@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1670" height="1040" viewBox="0 0 1670 1040" role="img" aria-labelledby="er-title er-desc" font-family="Arial, Segoe UI, sans-serif">
+  <title id="er-title">Логическая ER-модель склада</title>
+  <desc id="er-desc">Девять сущностей и связи между приёмкой, договором, партией, ячейкой, распоряжением, выдачей и движениями.</desc>
+  <rect width="1670" height="1040" fill="#ffffff"/>
+  <text x="55" y="55" text-anchor="start" font-size="32" font-weight="700" fill="#173244"><tspan x="55" dy="0">Логическая ER-модель склада</tspan></text>
+  <text x="55" y="85" text-anchor="start" font-size="16" font-weight="400" fill="#4d6678"><tspan x="55" dy="0">Договор определяет поклажедателя · движения связывают партию с ячейками</tspan></text>
+  <path d="M55 108 L1620 108" stroke="#d5e0e7"/>
+  <g fill="none" stroke-linejoin="round">
+    <path id="link-depositor-contract" d="M210 270 L210 365" stroke="#677e8e" stroke-width="1.65"/>
+    <path id="link-contract-request" d="M163 518 L163 665" stroke="#677e8e" stroke-width="1.65"/>
+    <path id="link-contract-lot" d="M355 425 L615 425" stroke="#677e8e" stroke-width="1.65"/>
+    <path id="link-product-lot" d="M768 285 L768 365" stroke="#677e8e" stroke-width="1.65"/>
+    <path id="link-product-request" d="M615 233 L472 233 L472 747 L355 747" stroke="#677e8e" stroke-width="1.65"/>
+    <path id="link-receipt-lot" d="M804 665 L804 583" stroke="#285e56" stroke-width="2.15"/>
+    <path id="link-lot-movements" d="M915 466 L1180 466" stroke="#285e56" stroke-width="2.15"/>
+    <path id="link-cell-movements" d="M1334 360 L1334 415" stroke="#677e8e" stroke-width="1.65"/>
+    <path id="link-document-movements" d="M915 732 L1060 732 L1060 537 L1180 537" stroke="#285e56" stroke-width="2.15"/>
+    <path id="link-request-issue" d="M355 821 L615 821" stroke="#285e56" stroke-width="2.15"/>
+    <path id="link-lot-discrepancies" d="M915 549 L1000 549 L1000 804 L1180 804" stroke="#677e8e" stroke-width="1.65"/>
+    <path id="link-cell-discrepancies" d="M1495 256 L1575 256 L1575 798 L1495 798" stroke="#677e8e" stroke-width="1.65"/>
+    <path id="link-request-discrepancies" d="M242 891 L242 968 L1275 968 L1275 931" stroke="#677e8e" stroke-width="1.65"/>
+  </g>
+  <g id="entity-depositor">
+    <rect x="70" y="155" width="285" height="115" fill="#ffffff"/>
+    <rect x="70" y="155" width="285" height="56" fill="#eef4f8"/>
+    <rect x="70" y="155" width="285" height="115" fill="none" stroke="#677e8e" stroke-width="1.35"/>
+    <path d="M70 211 H355" stroke="#d5e0e7"/>
+    <text x="85" y="180" text-anchor="start" font-size="19" font-weight="700" fill="#163042"><tspan x="85" dy="0">Поклажедатель</tspan></text>
+    <text x="85" y="200" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="85" dy="0">depositor</tspan></text>
+    <text x="85" y="238" text-anchor="start" font-size="15" font-weight="700" fill="#163042"><tspan x="85" dy="0">PK  depositor_id</tspan></text>
+    <text x="85" y="262" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="85" dy="0">name</tspan></text>
+  </g>
+  <g id="entity-contract">
+    <rect x="70" y="365" width="285" height="153" fill="#ffffff"/>
+    <rect x="70" y="365" width="285" height="56" fill="#eef4f8"/>
+    <rect x="70" y="365" width="285" height="153" fill="none" stroke="#677e8e" stroke-width="1.35"/>
+    <path d="M70 421 H355" stroke="#d5e0e7"/>
+    <text x="85" y="390" text-anchor="start" font-size="19" font-weight="700" fill="#163042"><tspan x="85" dy="0">Договор хранения</tspan></text>
+    <text x="85" y="410" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="85" dy="0">contract</tspan></text>
+    <text x="85" y="448" text-anchor="start" font-size="15" font-weight="700" fill="#163042"><tspan x="85" dy="0">PK  contract_id</tspan></text>
+    <text x="85" y="472" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="85" dy="0">FK  depositor_id</tspan></text>
+    <text x="85" y="496" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="85" dy="0">contract_number · contract_date</tspan></text>
+  </g>
+  <g id="entity-release_request">
+    <rect x="70" y="665" width="285" height="226" fill="#ffffff"/>
+    <rect x="70" y="665" width="285" height="56" fill="#eef4f8"/>
+    <rect x="70" y="665" width="285" height="226" fill="none" stroke="#677e8e" stroke-width="1.35"/>
+    <path d="M70 721 H355" stroke="#d5e0e7"/>
+    <text x="85" y="690" text-anchor="start" font-size="19" font-weight="700" fill="#163042"><tspan x="85" dy="0">Распоряжение на выдачу</tspan></text>
+    <text x="85" y="710" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="85" dy="0">release_request</tspan></text>
+    <text x="85" y="748" text-anchor="start" font-size="15" font-weight="700" fill="#163042"><tspan x="85" dy="0">PK  request_id</tspan></text>
+    <text x="85" y="772" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="85" dy="0">FK  contract_id · sku</tspan></text>
+    <text x="85" y="796" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="85" dy="0">request_number</tspan></text>
+    <text x="85" y="820" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="85" dy="0">quantity_units · recipient_reference</tspan></text>
+    <text x="85" y="844" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="85" dy="0">workflow_status · registered_at</tspan></text>
+  </g>
+  <g id="entity-product">
+    <rect x="615" y="155" width="300" height="130" fill="#ffffff"/>
+    <rect x="615" y="155" width="300" height="56" fill="#eef4f8"/>
+    <rect x="615" y="155" width="300" height="130" fill="none" stroke="#677e8e" stroke-width="1.35"/>
+    <path d="M615 211 H915" stroke="#d5e0e7"/>
+    <text x="630" y="180" text-anchor="start" font-size="19" font-weight="700" fill="#163042"><tspan x="630" dy="0">Товар</tspan></text>
+    <text x="630" y="200" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="630" dy="0">product</tspan></text>
+    <text x="630" y="238" text-anchor="start" font-size="15" font-weight="700" fill="#163042"><tspan x="630" dy="0">PK  sku</tspan></text>
+    <text x="630" y="262" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">name · unit_code</tspan></text>
+  </g>
+  <g id="entity-lot">
+    <rect x="615" y="365" width="300" height="218" fill="#ffffff"/>
+    <rect x="615" y="365" width="300" height="56" fill="#eaf5f0"/>
+    <rect x="615" y="365" width="300" height="218" fill="none" stroke="#285e56" stroke-width="2"/>
+    <path d="M615 421 H915" stroke="#285e56"/>
+    <text x="630" y="390" text-anchor="start" font-size="19" font-weight="700" fill="#163042"><tspan x="630" dy="0">Партия</tspan></text>
+    <text x="630" y="410" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="630" dy="0">lot</tspan></text>
+    <text x="630" y="448" text-anchor="start" font-size="15" font-weight="700" fill="#163042"><tspan x="630" dy="0">PK  lot_id</tspan></text>
+    <text x="630" y="472" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">FK  contract_id · sku</tspan></text>
+    <text x="630" y="496" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">FK  receipt_document_id</tspan></text>
+    <text x="630" y="520" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">lot_code · received_at</tspan></text>
+    <text x="630" y="544" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">receipt_expected_units</tspan></text>
+    <text x="630" y="568" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">inspection_status · condition_note</tspan></text>
+  </g>
+  <g id="entity-warehouse_document">
+    <rect x="615" y="665" width="300" height="246" fill="#ffffff"/>
+    <rect x="615" y="665" width="300" height="56" fill="#eaf5f0"/>
+    <rect x="615" y="665" width="300" height="246" fill="none" stroke="#285e56" stroke-width="2"/>
+    <path d="M615 721 H915" stroke="#285e56"/>
+    <text x="630" y="690" text-anchor="start" font-size="19" font-weight="700" fill="#163042"><tspan x="630" dy="0">Складской документ</tspan></text>
+    <text x="630" y="710" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="630" dy="0">warehouse_document</tspan></text>
+    <text x="630" y="748" text-anchor="start" font-size="15" font-weight="700" fill="#163042"><tspan x="630" dy="0">PK  document_id</tspan></text>
+    <text x="630" y="772" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">FK  request_id (для выдачи)</tspan></text>
+    <text x="630" y="796" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">document_number · document_type</tspan></text>
+    <text x="630" y="820" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">status · created_at · posted_at</tspan></text>
+    <text x="630" y="844" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="630" dy="0">recipient_verified_at (для выдачи)</tspan></text>
+  </g>
+  <g id="entity-storage_cell">
+    <rect x="1180" y="155" width="315" height="205" fill="#ffffff"/>
+    <rect x="1180" y="155" width="315" height="56" fill="#eef4f8"/>
+    <rect x="1180" y="155" width="315" height="205" fill="none" stroke="#677e8e" stroke-width="1.35"/>
+    <path d="M1180 211 H1495" stroke="#d5e0e7"/>
+    <text x="1195" y="180" text-anchor="start" font-size="19" font-weight="700" fill="#163042"><tspan x="1195" dy="0">Ячейка</tspan></text>
+    <text x="1195" y="200" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="1195" dy="0">storage_cell</tspan></text>
+    <text x="1195" y="238" text-anchor="start" font-size="15" font-weight="700" fill="#163042"><tspan x="1195" dy="0">PK  cell_id</tspan></text>
+    <text x="1195" y="262" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">label_code (уникальный)</tspan></text>
+    <text x="1195" y="286" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">zone · rack · tier · position</tspan></text>
+    <text x="1195" y="310" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">status</tspan></text>
+    <text x="1195" y="334" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">Уникален полный адрес</tspan></text>
+  </g>
+  <g id="entity-stock_movement">
+    <rect x="1180" y="415" width="315" height="193" fill="#ffffff"/>
+    <rect x="1180" y="415" width="315" height="56" fill="#eaf5f0"/>
+    <rect x="1180" y="415" width="315" height="193" fill="none" stroke="#285e56" stroke-width="2"/>
+    <path d="M1180 471 H1495" stroke="#285e56"/>
+    <text x="1195" y="440" text-anchor="start" font-size="19" font-weight="700" fill="#163042"><tspan x="1195" dy="0">Движение</tspan></text>
+    <text x="1195" y="460" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="1195" dy="0">stock_movement</tspan></text>
+    <text x="1195" y="498" text-anchor="start" font-size="15" font-weight="700" fill="#163042"><tspan x="1195" dy="0">PK  movement_id</tspan></text>
+    <text x="1195" y="522" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">FK  document_id · lot_id · cell_id</tspan></text>
+    <text x="1195" y="546" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">direction · quantity_units</tspan></text>
+  </g>
+  <g id="entity-discrepancy">
+    <rect x="1180" y="695" width="315" height="236" fill="#ffffff"/>
+    <rect x="1180" y="695" width="315" height="56" fill="#eef4f8"/>
+    <rect x="1180" y="695" width="315" height="236" fill="none" stroke="#677e8e" stroke-width="1.35"/>
+    <path d="M1180 751 H1495" stroke="#d5e0e7"/>
+    <text x="1195" y="720" text-anchor="start" font-size="19" font-weight="700" fill="#163042"><tspan x="1195" dy="0">Расхождение</tspan></text>
+    <text x="1195" y="740" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="1195" dy="0">discrepancy</tspan></text>
+    <text x="1195" y="778" text-anchor="start" font-size="15" font-weight="700" fill="#163042"><tspan x="1195" dy="0">PK  discrepancy_id</tspan></text>
+    <text x="1195" y="802" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">FK  lot_id · cell_id · request_id</tspan></text>
+    <text x="1195" y="826" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">check_type · reason</tspan></text>
+    <text x="1195" y="850" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">reference_quantity_units</tspan></text>
+    <text x="1195" y="874" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">observed_quantity_units</tspan></text>
+    <text x="1195" y="898" text-anchor="start" font-size="15" font-weight="400" fill="#163042"><tspan x="1195" dy="0">recorded_at · resolved_at</tspan></text>
+  </g>
+  <g>
+    <text id="card-depositor-contract-0" x="218" y="289" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="218" dy="0">1</tspan></text>
+    <text id="card-depositor-contract-1" x="218" y="355" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="218" dy="0">0..*</tspan></text>
+    <text id="annotation-depositor-contract" x="229" y="319" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="229" dy="0">сторона договора</tspan></text>
+    <text id="card-contract-request-0" x="171" y="537" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="171" dy="0">1</tspan></text>
+    <text id="card-contract-request-1" x="171" y="655" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="171" dy="0">0..*</tspan></text>
+    <text id="annotation-contract-request" x="179" y="576" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="179" dy="0">договор распоряжения</tspan></text>
+    <text id="card-contract-lot-0" x="365" y="441" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="365" dy="0">1</tspan></text>
+    <text id="card-contract-lot-1" x="605" y="441" text-anchor="end" font-size="13" font-weight="700" fill="#4d6678"><tspan x="605" dy="0">0..*</tspan></text>
+    <text id="annotation-contract-lot" x="548" y="411" text-anchor="middle" font-size="13" font-weight="400" fill="#4d6678"><tspan x="548" dy="0">договор партии</tspan></text>
+    <text id="card-product-lot-0" x="776" y="304" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="776" dy="0">1</tspan></text>
+    <text id="card-product-lot-1" x="776" y="355" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="776" dy="0">0..*</tspan></text>
+    <text id="annotation-product-lot" x="787" y="328" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="787" dy="0">артикул партии</tspan></text>
+    <text id="card-product-request-0" x="605" y="249" text-anchor="end" font-size="13" font-weight="700" fill="#4d6678"><tspan x="605" dy="0">1</tspan></text>
+    <text id="card-product-request-1" x="365" y="763" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="365" dy="0">0..*</tspan></text>
+    <text id="annotation-product-request" x="487" y="573" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="487" dy="0">артикул заявки</tspan></text>
+    <text id="card-receipt-lot-0" x="812" y="655" text-anchor="start" font-size="13" font-weight="700" fill="#285e56"><tspan x="812" dy="0">1</tspan></text>
+    <text id="card-receipt-lot-1" x="812" y="602" text-anchor="start" font-size="13" font-weight="700" fill="#285e56"><tspan x="812" dy="0">0..*</tspan></text>
+    <text id="annotation-receipt-lot" x="824" y="627" text-anchor="start" font-size="13" font-weight="400" fill="#285e56"><tspan x="824" dy="0">исходная приёмка</tspan></text>
+    <text id="card-lot-movements-0" x="925" y="482" text-anchor="start" font-size="13" font-weight="700" fill="#285e56"><tspan x="925" dy="0">1</tspan></text>
+    <text id="card-lot-movements-1" x="1170" y="482" text-anchor="end" font-size="13" font-weight="700" fill="#285e56"><tspan x="1170" dy="0">0..*</tspan></text>
+    <text id="annotation-lot-movements" x="1047" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#285e56"><tspan x="1047" dy="0">движения партии</tspan></text>
+    <text id="card-cell-movements-0" x="1342" y="379" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="1342" dy="0">1</tspan></text>
+    <text id="card-cell-movements-1" x="1342" y="405" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="1342" dy="0">0..*</tspan></text>
+    <text id="card-document-movements-0" x="925" y="748" text-anchor="start" font-size="13" font-weight="700" fill="#285e56"><tspan x="925" dy="0">1</tspan></text>
+    <text id="card-document-movements-1" x="1170" y="553" text-anchor="end" font-size="13" font-weight="700" fill="#285e56"><tspan x="1170" dy="0">0..*</tspan></text>
+    <text id="annotation-document-movements" x="1120" y="523" text-anchor="middle" font-size="13" font-weight="400" fill="#285e56"><tspan x="1120" dy="0">строки документа</tspan></text>
+    <text id="card-request-issue-0" x="365" y="837" text-anchor="start" font-size="13" font-weight="700" fill="#285e56"><tspan x="365" dy="0">0..1</tspan></text>
+    <text id="card-request-issue-1" x="605" y="837" text-anchor="end" font-size="13" font-weight="700" fill="#285e56"><tspan x="605" dy="0">0..1</tspan></text>
+    <text id="annotation-request-issue" x="486" y="806" text-anchor="middle" font-size="13" font-weight="400" fill="#285e56"><tspan x="486" dy="0">выдача по распоряжению</tspan></text>
+    <text id="card-lot-discrepancies-0" x="925" y="565" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="925" dy="0">1</tspan></text>
+    <text id="card-lot-discrepancies-1" x="1170" y="820" text-anchor="end" font-size="13" font-weight="700" fill="#4d6678"><tspan x="1170" dy="0">0..*</tspan></text>
+    <text id="annotation-lot-discrepancies" x="1090" y="790" text-anchor="middle" font-size="13" font-weight="400" fill="#4d6678"><tspan x="1090" dy="0">партия при сверке</tspan></text>
+    <text id="card-cell-discrepancies-0" x="1505" y="272" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="1505" dy="0">0..1</tspan></text>
+    <text id="card-cell-discrepancies-1" x="1505" y="814" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="1505" dy="0">0..*</tspan></text>
+    <text id="annotation-cell-discrepancies" x="1589" y="557" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="1589" dy="0">ячейка</tspan><tspan x="1589" dy="17">сверки</tspan></text>
+    <text id="card-request-discrepancies-0" x="250" y="910" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="250" dy="0">0..1</tspan></text>
+    <text id="card-request-discrepancies-1" x="1283" y="950" text-anchor="start" font-size="13" font-weight="700" fill="#4d6678"><tspan x="1283" dy="0">0..*</tspan></text>
+    <text id="annotation-request-discrepancies" x="748" y="954" text-anchor="middle" font-size="13" font-weight="400" fill="#4d6678"><tspan x="748" dy="0">распоряжение при недоборе</tspan></text>
+  </g>
+  <path d="M55 997 L1620 997" stroke="#d5e0e7"/>
+  <text x="55" y="1018" text-anchor="start" font-size="13" font-weight="400" fill="#4d6678"><tspan x="55" dy="0">PK — первичный ключ · FK — внешний ключ · 0..1 — необязательная связь · 0..* — любое число записей</tspan></text>
+</svg>

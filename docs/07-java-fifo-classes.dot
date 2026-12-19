@@ -1,0 +1,35 @@
+digraph JavaFifo {
+    graph [bgcolor="white", pad=0.18, nodesep=0.27, ranksep=0.6, splines=polyline, ordering=out];
+    node [shape=record, fontname="Segoe UI", fontsize=12, style=filled, fillcolor="#f5f7f9", color="#4b5b69"];
+    edge [fontname="Segoe UI", fontsize=10, color="#4b5b69", arrowsize=0.75];
+
+    cli [label="{FifoCli|main(args)}", fillcolor="#edf3f9"];
+    json [label="{FifoJson|evaluate(stock, request) : PickResult\lencode(result) : JsonObject\l}", fillcolor="#edf3f9"];
+    strategy [label="{interface\nPickingStrategy|plan(stock, request) : PickResult}", fillcolor="#e5f1ed"];
+    fifo [label="{FifoStrategy|plan(stock, request) : PickResult}", fillcolor="#e5f1ed"];
+    stock [label="{record\nStockRow|depositorId, contractId : int\lsku : String\llotId, cellId : int\lreceivedAt : Instant\lquantityUnits : int\l}"];
+    request [label="{record\nPickRequest|depositorId, contractId : int\lsku : String\lquantityUnits : int\l}"];
+    result [label="{abstract sealed class\nPickResult}", fillcolor="#fff5e2"];
+    success [label="{PickResult.Success|lines() : List\<PickLine\>}", fillcolor="#fff5e2"];
+    shortage [label="{PickResult.Shortage|availableUnits() : long\lmissingUnits() : long\l}", fillcolor="#fff5e2"];
+    invalid [label="{PickResult.InvalidInput|error() : InputError}", fillcolor="#fff5e2"];
+    line [label="{record\nPickLine|lotId, cellId, quantityUnits : int}"];
+    error [label="{enum\nPickResult.InputError|status() : String}"];
+
+    cli -> json [style=dashed];
+    json -> strategy [style=dashed];
+
+    strategy -> stock [style=dashed];
+    strategy -> request [style=dashed];
+    strategy -> fifo [style=dashed, dir=back, arrowtail=empty];
+    strategy -> result [style=dashed];
+
+    result -> success [dir=back, arrowtail=empty];
+    result -> shortage [dir=back, arrowtail=empty];
+    result -> invalid [dir=back, arrowtail=empty];
+    success -> line [label="1..*"];
+    invalid -> error [arrowhead=vee];
+
+    { rank=same; stock; request; fifo; result; }
+    { rank=same; success; shortage; invalid; }
+}

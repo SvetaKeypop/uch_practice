@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Замеры подбора FIFO на Python и Java</title>
+<style>
+  body { margin: 2rem auto; max-width: 860px; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; color: #172f42; }
+  .viz-row, .viz-controls { display: flex; flex-wrap: wrap; gap: 1rem; }
+  select { padding: .4rem; font: inherit; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: .4rem; text-align: left; border-bottom: 1px solid #d5dfe6; }
+  .text-end { text-align: right; }
+  .text-small { font-size: .9rem; }
+  .text-muted { color: #466070; }
+  .fifo-readout { overflow-x: auto; }
+</style>
+<style>
+  #warehouse-fifo-results {
+    --fifo-label: 4.5rem;
+    color: #172f42;
+  }
+  #warehouse-fifo-results .fifo-source,
+  #warehouse-fifo-results .fifo-times {
+    margin-block: 0.35rem 0.8rem;
+  }
+  #warehouse-fifo-results .fifo-legend {
+    gap: 0.9rem;
+  }
+  #warehouse-fifo-results .fifo-legend span:first-child,
+  #warehouse-fifo-results .fifo-legend span:nth-child(2) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  #warehouse-fifo-results .fifo-legend i {
+    background: var(--fifo-series);
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 100%;
+  }
+  #warehouse-fifo-results .fifo-python { --fifo-series: #1562a6; }
+  #warehouse-fifo-results .fifo-java { --fifo-series: #b94a0c; }
+  #warehouse-fifo-results .fifo-chart {
+    margin: 0.8rem 0 1rem;
+  }
+  #warehouse-fifo-results .fifo-row,
+  #warehouse-fifo-results .fifo-chart-head {
+    display: grid;
+    grid-template-columns: var(--fifo-label) minmax(0, 1fr);
+    align-items: center;
+  }
+  #warehouse-fifo-results .fifo-row {
+    min-height: 2.15rem;
+  }
+  #warehouse-fifo-results .fifo-tracks {
+    position: relative;
+    height: 2.15rem;
+    border-left: 1px solid #bacbd7;
+    border-right: 1px solid #bacbd7;
+  }
+  #warehouse-fifo-results .fifo-guide,
+  #warehouse-fifo-results .fifo-median,
+  #warehouse-fifo-results .fifo-range {
+    position: absolute;
+  }
+  #warehouse-fifo-results .fifo-guide {
+    height: 100%;
+    width: 1px;
+    background: #bacbd7;
+  }
+  #warehouse-fifo-results .fifo-range {
+    height: 2px;
+    background: var(--fifo-series);
+    transform: translateY(-50%);
+  }
+  #warehouse-fifo-results .fifo-median {
+    width: 0.44rem;
+    height: 0.44rem;
+    border-radius: 100%;
+    background: var(--fifo-series);
+    transform: translate(-50%, -50%);
+  }
+  #warehouse-fifo-results .fifo-axis {
+    margin-left: var(--fifo-label);
+    position: relative;
+    border-top: 1px solid #bacbd7;
+    padding-top: 0.25rem;
+    min-height: 1.5rem;
+  }
+  #warehouse-fifo-results .fifo-axis span { position: absolute; }
+  #warehouse-fifo-results .fifo-axis span:nth-child(2) { left: 33.333%; transform: translateX(-50%); }
+  #warehouse-fifo-results .fifo-axis span:nth-child(3) { left: 66.667%; transform: translateX(-50%); }
+  #warehouse-fifo-results .fifo-axis span:last-child { right: 0; }
+  #warehouse-fifo-results .fifo-detail {
+    align-items: center;
+    margin-block: 0.65rem;
+  }
+  #warehouse-fifo-results .fifo-detail select {
+    width: auto;
+  }
+</style>
+</head>
+<body>
+<section id="warehouse-fifo-results">
+  <h2>Время подбора FIFO</h2>
+  <p class="text-small text-muted fifo-source">Замеры 28 ноября 2026 года · 33 пакета на язык и размер</p>
+  <div class="viz-row fifo-legend" aria-label="Серии графика">
+    <span><i class="fifo-python"></i> Python</span>
+    <span><i class="fifo-java"></i> Java</span>
+    <span class="text-small text-muted">Точка — медиана, отрезок — Q1–Q3</span>
+  </div>
+  <figure class="fifo-chart" role="img" aria-label="Медианы времени и межквартильные интервалы для Python и Java. На четырёх размерах Java быстрее на подготовленных данных.">
+    <div class="fifo-chart-head text-small text-muted"><span>Строк</span><span>Время подбора, мс · логарифмическая шкала</span></div>
+    <div class="fifo-lanes"></div>
+    <div class="fifo-axis text-small text-muted"><span>0,0001</span><span>0,01</span><span>1</span><span>100</span></div>
+  </figure>
+  <div class="viz-controls fifo-detail">
+    <label class="form-label" for="warehouse-fifo-size">Размер снимка</label>
+    <select class="form-select" id="warehouse-fifo-size">
+      <option value="0">4 строки · Р-01</option>
+      <option value="1">256 строк</option>
+      <option value="2">4 096 строк</option>
+      <option value="3">65 536 строк</option>
+    </select>
+  </div>
+  <div aria-live="polite" class="fifo-readout">
+    <p class="tabular-nums fifo-times"></p>
+    <h3>Рабочий набор процесса, МиБ</h3>
+    <table class="table table-sm">
+      <thead><tr><th scope="col">Язык</th><th scope="col" class="text-end">Базовый</th><th scope="col" class="text-end">После подготовки</th><th scope="col" class="text-end">Пик</th></tr></thead>
+      <tbody class="fifo-memory"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById('warehouse-fifo-results');
+    const datasets = [
+      { size: 4, time: [[0.0021561, 0.0021335, 0.0022157], [0.0001961, 0.0001816, 0.0002012]],
+        memory: [[16.57, 16.582, 16.582], [45.957, 53.684, 79.773]] },
+      { size: 256, time: [[0.081355, 0.07801, 0.0818475], [0.0074388, 0.0064025, 0.0079175]],
+        memory: [[16.387, 16.52, 16.539], [45.836, 56.676, 68.324]] },
+      { size: 4096, time: [[1.3945125, 1.374825, 1.4306125], [0.2526, 0.1623625, 0.429925]],
+        memory: [[16.539, 18.25, 19.211], [45.973, 88.641, 94.77]] },
+      { size: 65536, time: [[29.9589, 28.2751, 31.5349], [3.3846, 3.0467, 3.7781]],
+        memory: [[16.512, 43.648, 52.027], [45.34, 290.285, 294.457]] },
+    ];
+    const langs = ['Python', 'Java'];
+    const number = new Intl.NumberFormat('ru-RU');
+    const ms = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 6 });
+    const mib = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const percent = value => (Math.log10(value) + 4) / 6 * 100;
+    root.querySelector('.fifo-lanes').innerHTML = datasets.map(dataset => `
+      <div class="fifo-row"><span class="tabular-nums">${number.format(dataset.size)}</span><div class="fifo-tracks">
+        <i class="fifo-guide" style="left:33.333%"></i><i class="fifo-guide" style="left:66.667%"></i>
+        ${dataset.time.map(([median, q1, q3], i) => {
+          const y = i === 0 ? 32 : 68;
+          const series = i === 0 ? 'fifo-python' : 'fifo-java';
+          return `<i class="fifo-range ${series}" style="left:${percent(q1)}%;width:${percent(q3) - percent(q1)}%;top:${y}%"></i>
+                  <i class="fifo-median ${series}" style="left:${percent(median)}%;top:${y}%"></i>`;
+        }).join('')}
+      </div></div>`).join('');
+
+    const select = root.querySelector('#warehouse-fifo-size');
+    function render(index) {
+      const current = datasets[index];
+      root.querySelector('.fifo-times').textContent = current.time.map(([median, low, high], i) =>
+        `${langs[i]} ${ms.format(median)} мс (${ms.format(low)}–${ms.format(high)})`).join(' · ');
+      root.querySelector('.fifo-memory').innerHTML = current.memory.map((values, i) =>
+        `<tr><th scope="row">${langs[i]}</th>${values.map(value => `<td class="text-end">${mib.format(value)}</td>`).join('')}</tr>`).join('');
+    }
+    select.addEventListener('change', () => render(Number(select.value)));
+    render(0);
+  })();
+</script>
+</body>
+</html>

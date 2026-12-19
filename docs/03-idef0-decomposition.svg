@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="1000" viewBox="0 0 1780 1000" role="img" aria-labelledby="diagram-title diagram-description" font-family="Arial, &quot;Segoe UI&quot;, sans-serif">
+  <title id="diagram-title">От приёмки до подтверждённой выдачи</title>
+  <desc id="diagram-description">A0 · Декомпозиция блока A0 контекстной диаграммы</desc>
+  <defs>
+    <marker id="head-in" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#40596a"/></marker>
+    <marker id="head-control" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#506579"/></marker>
+    <marker id="head-mechanism" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#657786"/></marker>
+    <marker id="head-data" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#294e62"/></marker>
+    <marker id="head-success" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#215c59"/></marker>
+    <marker id="head-exception" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9a4f2d"/></marker>
+    <marker id="head-feedback" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7f4b3b"/></marker>
+  </defs>
+  <rect width="1780" height="1000" fill="#ffffff"/>
+  <text x="31" y="52" text-anchor="start" font-size="29" font-weight="700" fill="#163042"><tspan x="31" dy="0">От приёмки до подтверждённой выдачи</tspan></text>
+  <text x="32" y="79" text-anchor="start" font-size="16" font-weight="500" fill="#516474"><tspan x="32" dy="0">A0 · Декомпозиция блока A0 контекстной диаграммы</tspan></text>
+  <rect x="31" y="101" width="1718" height="861" fill="none" stroke="#cfdae0"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="arrow-I1" d="M46 267 L290 267" stroke="#40596a" stroke-width="2.1" marker-end="url(#head-in)"/>
+    <path id="arrow-I2" d="M46 410 L590 410" stroke="#40596a" stroke-width="2.1" marker-end="url(#head-in)"/>
+    <path id="arrow-C1" d="M272 153 L272 186 L367 186 L367 240" stroke="#506579" stroke-width="1.9" marker-end="url(#head-control)"/>
+    <path id="arrow-C1-to-A3" d="M367 186 L914 186 L914 521" stroke="#506579" stroke-width="1.9" marker-end="url(#head-control)"/>
+    <path id="arrow-C2" d="M540 153 L540 218 L465 218 L465 240" stroke="#506579" stroke-width="1.9" marker-end="url(#head-control)"/>
+    <path id="arrow-C2-to-A2" d="M540 218 L674 218 L674 383" stroke="#506579" stroke-width="1.9" marker-end="url(#head-control)"/>
+    <path id="arrow-C3" d="M1040 153 L1040 521" stroke="#506579" stroke-width="1.9" marker-end="url(#head-control)"/>
+    <path id="arrow-C3-to-A4" d="M1040 168 L1350 168 L1350 679" stroke="#506579" stroke-width="1.9" marker-end="url(#head-control)"/>
+    <path id="arrow-M1" d="M947 913 L947 634" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M2" d="M1250 913 L1250 848 L1250 796" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M2-to-A1" d="M1250 848 L352 848 L352 343" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M2-to-A2" d="M646 848 L646 491" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M3" d="M744 913 L744 872 L744 491" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M3-to-A1" d="M744 872 L445 872 L445 343" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M3-to-A3" d="M744 872 L990 872 L990 634" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M3-to-A4" d="M990 872 L1320 872 L1320 796" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M4" d="M1495 913 L1495 896 L500 896 L500 343" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M4-to-A2" d="M793 896 L793 491" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M4-to-A3" d="M1060 896 L1060 634" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M4-to-A4" d="M1392 896 L1392 796" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-A1-to-A2" d="M530 270 L561 270 L561 444 L590 444" stroke="#294e62" stroke-width="2.2" marker-end="url(#head-data)"/>
+    <path id="arrow-A1-to-A3" d="M530 309 L855 309 L855 552 L885 552" stroke="#294e62" stroke-width="2.2" marker-end="url(#head-data)"/>
+    <path id="arrow-A2-to-A3" d="M830 441 L869 441 L869 598 L885 598" stroke="#294e62" stroke-width="2.2" marker-end="url(#head-data)"/>
+    <path id="arrow-A3-to-A4" d="M1125 601 L1169 601 L1169 723 L1215 723" stroke="#294e62" stroke-width="2.2" marker-end="url(#head-data)"/>
+    <path id="arrow-A4-to-A3" d="M1453 782 L1503 782 L1503 481 L1100 481 L1100 521" stroke="#7f4b3b" stroke-width="2" marker-end="url(#head-feedback)"/>
+    <path id="arrow-O1" d="M1453 705 L1734 705" stroke="#215c59" stroke-width="2.25" marker-end="url(#head-success)"/>
+    <path id="arrow-O2" d="M1453 739 L1734 739" stroke="#215c59" stroke-width="2.25" marker-end="url(#head-success)"/>
+    <path id="arrow-O3-from-A4" d="M1453 764 L1569 764 L1569 550" stroke="#9a4f2d" stroke-width="2.2"/>
+    <path id="arrow-O3" d="M1125 550 L1734 550" stroke="#9a4f2d" stroke-width="2.2" marker-end="url(#head-exception)"/>
+  </g>
+  <g>
+    <circle cx="367" cy="186" r="3.4" fill="#506579"/>
+    <circle cx="540" cy="218" r="3.4" fill="#506579"/>
+    <circle cx="1040" cy="168" r="3.4" fill="#506579"/>
+    <circle cx="1250" cy="848" r="3.4" fill="#657786"/>
+    <circle cx="646" cy="848" r="3.4" fill="#657786"/>
+    <circle cx="744" cy="872" r="3.4" fill="#657786"/>
+    <circle cx="990" cy="872" r="3.4" fill="#657786"/>
+    <circle cx="793" cy="896" r="3.4" fill="#657786"/>
+    <circle cx="1060" cy="896" r="3.4" fill="#657786"/>
+    <circle cx="1392" cy="896" r="3.4" fill="#657786"/>
+    <circle cx="1569" cy="550" r="3.4" fill="#9a4f2d"/>
+  </g>
+  <g>
+    <g id="block-A1">
+      <rect x="290" y="240" width="240" height="103" fill="#f3f7fa" stroke="#294e62" stroke-width="2"/>
+      <text x="410" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#163042"><tspan x="410" dy="0">Принять и разместить</tspan><tspan x="410" dy="23">товар</tspan></text>
+      <text x="516" y="330" text-anchor="end" font-size="14" font-weight="700" fill="#516474"><tspan x="516" dy="0">A1</tspan></text>
+    </g>
+    <g id="block-A2">
+      <rect x="590" y="383" width="240" height="108" fill="#f3f7fa" stroke="#294e62" stroke-width="2"/>
+      <text x="710" y="418" text-anchor="middle" font-size="18" font-weight="700" fill="#163042"><tspan x="710" dy="0">Учесть внутреннее</tspan><tspan x="710" dy="23">перемещение</tspan></text>
+      <text x="816" y="478" text-anchor="end" font-size="14" font-weight="700" fill="#516474"><tspan x="816" dy="0">A2</tspan></text>
+    </g>
+    <g id="block-A3">
+      <rect x="885" y="521" width="240" height="113" fill="#f3f7fa" stroke="#294e62" stroke-width="2"/>
+      <text x="1005" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#163042"><tspan x="1005" dy="0">Подобрать партии</tspan><tspan x="1005" dy="23">по FIFO</tspan></text>
+      <text x="1111" y="621" text-anchor="end" font-size="14" font-weight="700" fill="#516474"><tspan x="1111" dy="0">A3</tspan></text>
+    </g>
+    <g id="block-A4">
+      <rect x="1215" y="679" width="238" height="117" fill="#f0f8f6" stroke="#327568" stroke-width="2"/>
+      <text x="1334" y="714" text-anchor="middle" font-size="18" font-weight="700" fill="#163042"><tspan x="1334" dy="0">Сверить и провести</tspan><tspan x="1334" dy="23">выдачу</tspan></text>
+      <text x="1439" y="783" text-anchor="end" font-size="14" font-weight="700" fill="#516474"><tspan x="1439" dy="0">A4</tspan></text>
+      <text x="1230" y="782" text-anchor="start" font-size="13" font-weight="700" fill="#326056"><tspan x="1230" dy="0">Физическое подтверждение</tspan></text>
+    </g>
+  </g>
+  <g>
+    <text id="label-I1" x="46" y="231" text-anchor="start" font-size="15" font-weight="500" fill="#163042"><tspan x="46" dy="0">I1 · Товар и сведения</tspan><tspan x="46" dy="20">о поступлении</tspan></text>
+    <text id="label-I2" x="46" y="394" text-anchor="start" font-size="15" font-weight="500" fill="#163042"><tspan x="46" dy="0">I2 · Факт внутреннего перемещения</tspan></text>
+    <text id="label-C1" x="272" y="136" text-anchor="middle" font-size="15" font-weight="500" fill="#163042"><tspan x="272" dy="0">C1 · Договор хранения</tspan></text>
+    <text id="label-C2" x="540" y="136" text-anchor="middle" font-size="15" font-weight="500" fill="#163042"><tspan x="540" dy="0">C2 · Подтверждённый справочник адресов</tspan></text>
+    <text id="label-C3" x="1040" y="136" text-anchor="middle" font-size="15" font-weight="500" fill="#163042"><tspan x="1040" dy="0">C3 · Распоряжение на выдачу</tspan></text>
+    <text id="label-A1-to-A2" x="568" y="349" text-anchor="start" font-size="13" font-weight="500" fill="#163042"><tspan x="568" dy="0">Остаток</tspan><tspan x="568" dy="18">по партии</tspan></text>
+    <text id="label-A1-to-A3" x="756" y="294" text-anchor="middle" font-size="13" font-weight="500" fill="#163042"><tspan x="756" dy="0">Проведённый приход</tspan></text>
+    <text id="label-A2-to-A3" x="931" y="421" text-anchor="start" font-size="13" font-weight="500" fill="#163042"><tspan x="931" dy="0">Проведённое</tspan><tspan x="931" dy="18">перемещение</tspan></text>
+    <text id="label-A3-to-A4" x="1182" y="616" text-anchor="start" font-size="13" font-weight="500" fill="#163042"><tspan x="1182" dy="0">Лист отбора</tspan><tspan x="1182" dy="18">и номер распоряжения</tspan></text>
+    <text id="label-A4-to-A3" x="1289" y="467" text-anchor="middle" font-size="13" font-weight="500" fill="#9a4f2d"><tspan x="1289" dy="0">Фактическое расхождение или изменившийся лист</tspan></text>
+    <text id="label-O1" x="1734" y="689" text-anchor="end" font-size="15" font-weight="500" fill="#215c59"><tspan x="1734" dy="0">O1 · Выданный товар</tspan></text>
+    <text id="label-O2" x="1734" y="716" text-anchor="end" font-size="13" font-weight="500" fill="#215c59"><tspan x="1734" dy="0">O2 · Документ выдачи</tspan><tspan x="1734" dy="18">и расходные движения</tspan></text>
+    <text id="label-O3" x="1734" y="534" text-anchor="end" font-size="13" font-weight="500" fill="#9a4f2d"><tspan x="1734" dy="0">O3 · Отказ или запрос уточнения</tspan></text>
+    <text id="label-M1" x="947" y="935" text-anchor="middle" font-size="13" font-weight="500" fill="#163042"><tspan x="947" dy="0">M1 · Оператор</tspan></text>
+    <text id="label-M2" x="1250" y="935" text-anchor="middle" font-size="13" font-weight="500" fill="#163042"><tspan x="1250" dy="0">M2 · Кладовщик</tspan></text>
+    <text id="label-M3" x="744" y="935" text-anchor="middle" font-size="13" font-weight="500" fill="#163042"><tspan x="744" dy="0">M3 · Streamlit и сервисы Python</tspan></text>
+    <text id="label-M4" x="1495" y="935" text-anchor="middle" font-size="13" font-weight="500" fill="#163042"><tspan x="1495" dy="0">M4 · SQLite</tspan></text>
+  </g>
+  <text x="46" y="948" text-anchor="start" font-size="12" font-weight="500" fill="#516474"><tspan x="46" dy="0">Точка обозначает соединение стрелок. Обратная стрелка A4 → A3 показывает возврат к подбору.</tspan></text>
+</svg>

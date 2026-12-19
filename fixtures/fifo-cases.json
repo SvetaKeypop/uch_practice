@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "case_id": "earliest_allowed_lot_split_cells",
+      "context": {"movement_occurred_at": "2026-11-26T08:00:00Z"},
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 10},
+        "stock": [
+          {"depositor_id": 2, "contract_id": 201, "sku": "F-10", "lot_id": 30, "cell_id": 1, "received_at": "2026-11-26T05:00:00Z", "quantity_units": 20},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 20, "cell_id": 3, "received_at": "2026-11-26T07:00:00Z", "quantity_units": 5},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 2, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 4},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 1, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 8}
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "lines": [
+          {"lot_id": 10, "cell_id": 1, "quantity_units": 8},
+          {"lot_id": 10, "cell_id": 2, "quantity_units": 2}
+        ]
+      }
+    },
+    {
+      "case_id": "insufficient_after_issue",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 8},
+        "stock": [
+          {"depositor_id": 2, "contract_id": 201, "sku": "F-10", "lot_id": 30, "cell_id": 1, "received_at": "2026-11-26T05:00:00Z", "quantity_units": 20},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 20, "cell_id": 3, "received_at": "2026-11-26T07:00:00Z", "quantity_units": 5},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 2, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 2}
+        ]
+      },
+      "expected": {"status": "insufficient_stock", "available_units": 7, "missing_units": 1}
+    },
+    {
+      "case_id": "other_contract_does_not_cover_shortage",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 8},
+        "stock": [
+          {"depositor_id": 1, "contract_id": 102, "sku": "F-10", "lot_id": 40, "cell_id": 2, "received_at": "2026-11-26T04:00:00Z", "quantity_units": 5},
+          {"depositor_id": 2, "contract_id": 201, "sku": "F-10", "lot_id": 30, "cell_id": 1, "received_at": "2026-11-26T05:00:00Z", "quantity_units": 20},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 20, "cell_id": 3, "received_at": "2026-11-26T07:00:00Z", "quantity_units": 5},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 2, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 2}
+        ]
+      },
+      "expected": {"status": "insufficient_stock", "available_units": 7, "missing_units": 1}
+    },
+    {
+      "case_id": "equal_receipt_time_numeric_ids",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 4},
+        "stock": [
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 1, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 3},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 2, "cell_id": 10, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 1},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 2, "cell_id": 2, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 2}
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "lines": [
+          {"lot_id": 2, "cell_id": 2, "quantity_units": 2},
+          {"lot_id": 2, "cell_id": 10, "quantity_units": 1},
+          {"lot_id": 10, "cell_id": 1, "quantity_units": 1}
+        ]
+      }
+    },
+    {
+      "case_id": "moved_lot_keeps_receipt_priority",
+      "context": {"movement_occurred_at": "2026-11-26T08:00:00Z"},
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 4},
+        "stock": [
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 20, "cell_id": 3, "received_at": "2026-11-26T07:00:00Z", "quantity_units": 5},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 2, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 4}
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "lines": [
+          {"lot_id": 10, "cell_id": 2, "quantity_units": 4}
+        ]
+      }
+    },
+    {
+      "case_id": "exact_available_quantity",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 7},
+        "stock": [
+          {"depositor_id": 2, "contract_id": 201, "sku": "F-10", "lot_id": 30, "cell_id": 1, "received_at": "2026-11-26T05:00:00Z", "quantity_units": 20},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 20, "cell_id": 3, "received_at": "2026-11-26T07:00:00Z", "quantity_units": 5},
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 2, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 2}
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "lines": [
+          {"lot_id": 10, "cell_id": 2, "quantity_units": 2},
+          {"lot_id": 20, "cell_id": 3, "quantity_units": 5}
+        ]
+      }
+    },
+    {
+      "case_id": "wrong_sku",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 4},
+        "stock": [
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-20", "lot_id": 50, "cell_id": 1, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 11}
+        ]
+      },
+      "expected": {"status": "insufficient_stock", "available_units": 0, "missing_units": 4}
+    },
+    {
+      "case_id": "empty_stock",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 1},
+        "stock": []
+      },
+      "expected": {"status": "insufficient_stock", "available_units": 0, "missing_units": 1}
+    },
+    {
+      "case_id": "zero_quantity",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 0},
+        "stock": []
+      },
+      "expected": {"status": "invalid_quantity"}
+    },
+    {
+      "case_id": "negative_quantity",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": -1},
+        "stock": []
+      },
+      "expected": {"status": "invalid_quantity"}
+    },
+    {
+      "case_id": "fractional_quantity",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 1.5},
+        "stock": []
+      },
+      "expected": {"status": "invalid_quantity"}
+    },
+    {
+      "case_id": "exact_serial_not_supported",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 3, "selection_mode": "exact_serial"},
+        "stock": [
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 1, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 8}
+        ]
+      },
+      "expected": {"status": "unsupported_mode"}
+    },
+    {
+      "case_id": "other_picking_order_not_supported",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 3, "selection_mode": "fefo"},
+        "stock": [
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 1, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 8}
+        ]
+      },
+      "expected": {"status": "unsupported_mode"}
+    },
+    {
+      "case_id": "invalid_snapshot_row",
+      "input": {
+        "request": {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "quantity_units": 1},
+        "stock": [
+          {"depositor_id": 1, "contract_id": 101, "sku": "F-10", "lot_id": 10, "cell_id": 1, "received_at": "2026-11-26T06:00:00Z", "quantity_units": 0}
+        ]
+      },
+      "expected": {"status": "invalid_snapshot"}
+    },
+    {
+      "case_id": "missing_contract",
+      "input": {
+        "request": {"depositor_id": 1, "sku": "F-10", "quantity_units": 1},
+        "stock": []
+      },
+      "expected": {"status": "invalid_request"}
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="730" viewBox="0 0 1320 730" role="img" aria-labelledby="diagram-title diagram-description" font-family="Arial, &quot;Segoe UI&quot;, sans-serif">
+  <title id="diagram-title">Принять товар на хранение и выдать по распоряжению</title>
+  <desc id="diagram-description">A−0 · Контекстная диаграмма</desc>
+  <defs>
+    <marker id="head-in" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#40596a"/></marker>
+    <marker id="head-control" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#506579"/></marker>
+    <marker id="head-mechanism" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#657786"/></marker>
+    <marker id="head-data" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#294e62"/></marker>
+    <marker id="head-success" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#215c59"/></marker>
+    <marker id="head-exception" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9a4f2d"/></marker>
+    <marker id="head-feedback" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9a4f2d"/></marker>
+  </defs>
+  <rect width="1320" height="730" fill="#ffffff"/>
+  <text x="31" y="52" text-anchor="start" font-size="29" font-weight="700" fill="#163042"><tspan x="31" dy="0">Принять товар на хранение и выдать по распоряжению</tspan></text>
+  <text x="32" y="79" text-anchor="start" font-size="16" font-weight="500" fill="#516474"><tspan x="32" dy="0">A−0 · Контекстная диаграмма</tspan></text>
+  <rect x="31" y="104" width="1258" height="590" fill="none" stroke="#cfdae0"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="arrow-I1" d="M45 347 L435 347" stroke="#40596a" stroke-width="2.1" marker-end="url(#head-in)"/>
+    <path id="arrow-I2" d="M45 416 L435 416" stroke="#40596a" stroke-width="2.1" marker-end="url(#head-in)"/>
+    <path id="arrow-C1" d="M498 180 L498 304" stroke="#506579" stroke-width="1.9" marker-end="url(#head-control)"/>
+    <path id="arrow-C2" d="M660 180 L660 304" stroke="#506579" stroke-width="1.9" marker-end="url(#head-control)"/>
+    <path id="arrow-C3" d="M822 180 L822 304" stroke="#506579" stroke-width="1.9" marker-end="url(#head-control)"/>
+    <path id="arrow-O1" d="M885 332 L1274 332" stroke="#215c59" stroke-width="2.25" marker-end="url(#head-success)"/>
+    <path id="arrow-O2" d="M885 385 L1274 385" stroke="#215c59" stroke-width="2.25" marker-end="url(#head-success)"/>
+    <path id="arrow-O3" d="M885 436 L1274 436" stroke="#9a4f2d" stroke-width="2.2" marker-end="url(#head-exception)"/>
+    <path id="arrow-M1" d="M477 596 L477 455" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M2" d="M595 596 L595 455" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M3" d="M723 596 L723 455" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+    <path id="arrow-M4" d="M843 596 L843 455" stroke="#657786" stroke-width="1.7" marker-end="url(#head-mechanism)"/>
+  </g>
+  <g>
+
+  </g>
+  <g>
+    <g id="block-A0">
+      <rect x="435" y="304" width="450" height="151" fill="#f3f7fa" stroke="#294e62" stroke-width="2"/>
+      <text x="660" y="352" text-anchor="middle" font-size="21" font-weight="700" fill="#163042"><tspan x="660" dy="0">Принять товар на хранение</tspan><tspan x="660" dy="25">и выдать по распоряжению</tspan><tspan x="660" dy="25">поклажедателя</tspan></text>
+      <text x="871" y="442" text-anchor="end" font-size="14" font-weight="700" fill="#516474"><tspan x="871" dy="0">A0</tspan></text>
+    </g>
+  </g>
+  <g>
+    <text id="label-I1" x="45" y="318" text-anchor="start" font-size="15" font-weight="500" fill="#163042"><tspan x="45" dy="0">I1 · Товар и сведения</tspan><tspan x="45" dy="20">о поступлении</tspan></text>
+    <text id="label-I2" x="45" y="400" text-anchor="start" font-size="15" font-weight="500" fill="#163042"><tspan x="45" dy="0">I2 · Факт внутреннего перемещения</tspan></text>
+    <text id="label-C1" x="498" y="149" text-anchor="middle" font-size="15" font-weight="500" fill="#163042"><tspan x="498" dy="0">C1 · Договор</tspan><tspan x="498" dy="20">хранения</tspan></text>
+    <text id="label-C2" x="660" y="149" text-anchor="middle" font-size="15" font-weight="500" fill="#163042"><tspan x="660" dy="0">C2 · Подтверждённый</tspan><tspan x="660" dy="20">справочник адресов</tspan></text>
+    <text id="label-C3" x="822" y="149" text-anchor="middle" font-size="15" font-weight="500" fill="#163042"><tspan x="822" dy="0">C3 · Распоряжение</tspan><tspan x="822" dy="20">на выдачу</tspan></text>
+    <text id="label-O1" x="1274" y="317" text-anchor="end" font-size="15" font-weight="500" fill="#215c59"><tspan x="1274" dy="0">O1 · Выданный товар</tspan></text>
+    <text id="label-O2" x="1274" y="370" text-anchor="end" font-size="15" font-weight="500" fill="#215c59"><tspan x="1274" dy="0">O2 · Документ выдачи и расходные движения</tspan></text>
+    <text id="label-O3" x="1274" y="421" text-anchor="end" font-size="15" font-weight="500" fill="#9a4f2d"><tspan x="1274" dy="0">O3 · Отказ или запрос уточнения</tspan></text>
+    <text id="label-M1" x="477" y="623" text-anchor="middle" font-size="13" font-weight="500" fill="#163042"><tspan x="477" dy="0">M1 · Оператор</tspan></text>
+    <text id="label-M2" x="595" y="623" text-anchor="middle" font-size="13" font-weight="500" fill="#163042"><tspan x="595" dy="0">M2 · Кладовщик</tspan></text>
+    <text id="label-M3" x="723" y="623" text-anchor="middle" font-size="13" font-weight="500" fill="#163042"><tspan x="723" dy="0">M3 · Streamlit</tspan><tspan x="723" dy="18">и сервисы Python</tspan></text>
+    <text id="label-M4" x="843" y="623" text-anchor="middle" font-size="13" font-weight="500" fill="#163042"><tspan x="843" dy="0">M4 · SQLite</tspan></text>
+  </g>
+  <text x="46" y="680" text-anchor="start" font-size="12" font-weight="500" fill="#516474"><tspan x="46" dy="0">I — входы · C — управление · O — выходы · M — механизмы</tspan></text>
+</svg>

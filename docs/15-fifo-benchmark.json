@@ -1,0 +1,1027 @@
+{
+  "environment": {
+    "measured_at_utc": "2026-11-28T14:40:47+00:00",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+    "logical_cpu_count": 32,
+    "python": "3.12.3",
+    "java": [
+      "java version \"24.0.2\" 2025-07-15",
+      "Java(TM) SE Runtime Environment (build 24.0.2+12-54)",
+      "Java HotSpot(TM) 64-Bit Server VM (build 24.0.2+12-54, mixed mode, sharing)"
+    ],
+    "java_options": [
+      "-Xms32m",
+      "-Xmx512m"
+    ],
+    "java_option_environment": {},
+    "python_launch": "base interpreter"
+  },
+  "generator_seed": 20261128,
+  "rounds": 3,
+  "samples_per_round": 11,
+  "warmup_batches": 24,
+  "memory_method": "Windows process working set and lifetime peak",
+  "workloads": [
+    {
+      "case": "demo_r01",
+      "rows": 4,
+      "suitable_rows": 3,
+      "batch_calls": 2000,
+      "requested_units": 10,
+      "input_sha256": "86c52339902866d74582bcebce5461bb98aff0e8120062ab557377b84593671f",
+      "expected_result": {
+        "lines": 2,
+        "sha256": "9f055aaa7521effd4431c4b540486f89a377ee81a518a52ebf2aa29f1ad67ac6"
+      },
+      "summary": {
+        "Python": {
+          "median_ns": 2156.1,
+          "q1_ns": 2133.5,
+          "q3_ns": 2215.7,
+          "min_ns": 2114.7,
+          "max_ns": 2242.2,
+          "median_runtime_rss_bytes": 17375232,
+          "median_input_rss_bytes": 17387520,
+          "median_peak_rss_bytes": 17387520
+        },
+        "Java": {
+          "median_ns": 196.05,
+          "q1_ns": 181.55,
+          "q3_ns": 201.15,
+          "min_ns": 151.45,
+          "max_ns": 234.15,
+          "median_runtime_rss_bytes": 48189440,
+          "median_input_rss_bytes": 56291328,
+          "median_peak_rss_bytes": 83648512
+        }
+      },
+      "trials": {
+        "Python": [
+          {
+            "round": 1,
+            "runtime_ready": {
+              "pid": 78916,
+              "launch_to_ready_ns": 107982800,
+              "rss_bytes": 17432576,
+              "peak_rss_bytes": 17432576
+            },
+            "input_ready": {
+              "prepare_ns": 1026900,
+              "rss_bytes": 17444864,
+              "peak_rss_bytes": 17444864
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                4484400,
+                4450300,
+                4453400,
+                4434900,
+                4471200,
+                4430400,
+                4431400,
+                4428800,
+                4462400,
+                4434800,
+                4447800
+              ],
+              "rss_bytes": 17444864,
+              "peak_rss_bytes": 17444864
+            },
+            "result": {
+              "lines": 2,
+              "sha256": "9f055aaa7521effd4431c4b540486f89a377ee81a518a52ebf2aa29f1ad67ac6"
+            }
+          },
+          {
+            "round": 2,
+            "runtime_ready": {
+              "pid": 78432,
+              "launch_to_ready_ns": 89247900,
+              "rss_bytes": 17375232,
+              "peak_rss_bytes": 17375232
+            },
+            "input_ready": {
+              "prepare_ns": 463100,
+              "rss_bytes": 17387520,
+              "peak_rss_bytes": 17387520
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                4372900,
+                4283900,
+                4312200,
+                4304500,
+                4317600,
+                4285700,
+                4319300,
+                4297500,
+                4314200,
+                4292200,
+                4325700
+              ],
+              "rss_bytes": 17387520,
+              "peak_rss_bytes": 17387520
+            },
+            "result": {
+              "lines": 2,
+              "sha256": "9f055aaa7521effd4431c4b540486f89a377ee81a518a52ebf2aa29f1ad67ac6"
+            }
+          },
+          {
+            "round": 3,
+            "runtime_ready": {
+              "pid": 72784,
+              "launch_to_ready_ns": 86983000,
+              "rss_bytes": 17317888,
+              "peak_rss_bytes": 17317888
+            },
+            "input_ready": {
+              "prepare_ns": 232100,
+              "rss_bytes": 17330176,
+              "peak_rss_bytes": 17330176
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                4260600,
+                4245600,
+                4261500,
+                4276000,
+                4265100,
+                4235500,
+                4267000,
+                4229400,
+                4266100,
+                4237500,
+                4273500
+              ],
+              "rss_bytes": 17330176,
+              "peak_rss_bytes": 17330176
+            },
+            "result": {
+              "lines": 2,
+              "sha256": "9f055aaa7521effd4431c4b540486f89a377ee81a518a52ebf2aa29f1ad67ac6"
+            }
+          }
+        ],
+        "Java": [
+          {
+            "round": 1,
+            "runtime_ready": {
+              "pid": 78952,
+              "launch_to_ready_ns": 134551600,
+              "rss_bytes": 48119808,
+              "peak_rss_bytes": 48119808
+            },
+            "input_ready": {
+              "prepare_ns": 16828100,
+              "rss_bytes": 55967744,
+              "peak_rss_bytes": 55967744
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                392900,
+                392600,
+                389700,
+                376800,
+                372300,
+                366300,
+                392100,
+                337800,
+                355900,
+                330100,
+                302900
+              ],
+              "rss_bytes": 82833408,
+              "peak_rss_bytes": 82833408
+            },
+            "result": {
+              "lines": 2,
+              "sha256": "9f055aaa7521effd4431c4b540486f89a377ee81a518a52ebf2aa29f1ad67ac6"
+            }
+          },
+          {
+            "round": 2,
+            "runtime_ready": {
+              "pid": 80864,
+              "launch_to_ready_ns": 128574400,
+              "rss_bytes": 48189440,
+              "peak_rss_bytes": 48189440
+            },
+            "input_ready": {
+              "prepare_ns": 14990200,
+              "rss_bytes": 56291328,
+              "peak_rss_bytes": 56291328
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                402300,
+                406000,
+                401100,
+                412100,
+                398700,
+                402700,
+                425200,
+                389200,
+                363500,
+                326100,
+                315700
+              ],
+              "rss_bytes": 83988480,
+              "peak_rss_bytes": 83988480
+            },
+            "result": {
+              "lines": 2,
+              "sha256": "9f055aaa7521effd4431c4b540486f89a377ee81a518a52ebf2aa29f1ad67ac6"
+            }
+          },
+          {
+            "round": 3,
+            "runtime_ready": {
+              "pid": 79140,
+              "launch_to_ready_ns": 120406000,
+              "rss_bytes": 48345088,
+              "peak_rss_bytes": 48345088
+            },
+            "input_ready": {
+              "prepare_ns": 14832300,
+              "rss_bytes": 56311808,
+              "peak_rss_bytes": 56311808
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                427900,
+                468300,
+                437100,
+                397900,
+                394000,
+                395300,
+                422000,
+                390100,
+                363100,
+                310000,
+                308800
+              ],
+              "rss_bytes": 83648512,
+              "peak_rss_bytes": 83648512
+            },
+            "result": {
+              "lines": 2,
+              "sha256": "9f055aaa7521effd4431c4b540486f89a377ee81a518a52ebf2aa29f1ad67ac6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "rows_256",
+      "rows": 256,
+      "suitable_rows": 64,
+      "batch_calls": 80,
+      "requested_units": 97,
+      "input_sha256": "2de667403777078e56544a35a3a9cd0973d948dd371ff92650bbbba7aa121f71",
+      "expected_result": {
+        "lines": 33,
+        "sha256": "77f22957bedc755320c53151196726ead356c38581d83643403de3725c794703"
+      },
+      "summary": {
+        "Python": {
+          "median_ns": 81355.0,
+          "q1_ns": 78010.0,
+          "q3_ns": 81847.5,
+          "min_ns": 77565.0,
+          "max_ns": 83235.0,
+          "median_runtime_rss_bytes": 17182720,
+          "median_input_rss_bytes": 17321984,
+          "median_peak_rss_bytes": 17342464
+        },
+        "Java": {
+          "median_ns": 7438.75,
+          "q1_ns": 6402.5,
+          "q3_ns": 7917.5,
+          "min_ns": 5957.5,
+          "max_ns": 17762.5,
+          "median_runtime_rss_bytes": 48062464,
+          "median_input_rss_bytes": 59428864,
+          "median_peak_rss_bytes": 71643136
+        }
+      },
+      "trials": {
+        "Python": [
+          {
+            "round": 1,
+            "runtime_ready": {
+              "pid": 70092,
+              "launch_to_ready_ns": 91362600,
+              "rss_bytes": 17182720,
+              "peak_rss_bytes": 17182720
+            },
+            "input_ready": {
+              "prepare_ns": 8264000,
+              "rss_bytes": 17321984,
+              "peak_rss_bytes": 17321984
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                6544500,
+                6610800,
+                6542000,
+                6524500,
+                6635900,
+                6548600,
+                6658800,
+                6547800,
+                6640000,
+                6547900,
+                6568300
+              ],
+              "rss_bytes": 17342464,
+              "peak_rss_bytes": 17342464
+            },
+            "result": {
+              "lines": 33,
+              "sha256": "77f22957bedc755320c53151196726ead356c38581d83643403de3725c794703"
+            }
+          },
+          {
+            "round": 2,
+            "runtime_ready": {
+              "pid": 35352,
+              "launch_to_ready_ns": 85755200,
+              "rss_bytes": 17428480,
+              "peak_rss_bytes": 17428480
+            },
+            "input_ready": {
+              "prepare_ns": 774200,
+              "rss_bytes": 17567744,
+              "peak_rss_bytes": 17567744
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                6493800,
+                6499400,
+                6490200,
+                6534200,
+                6502800,
+                6534500,
+                6498000,
+                6524700,
+                6517100,
+                6508400,
+                6554600
+              ],
+              "rss_bytes": 17588224,
+              "peak_rss_bytes": 17588224
+            },
+            "result": {
+              "lines": 33,
+              "sha256": "77f22957bedc755320c53151196726ead356c38581d83643403de3725c794703"
+            }
+          },
+          {
+            "round": 3,
+            "runtime_ready": {
+              "pid": 40884,
+              "launch_to_ready_ns": 90472500,
+              "rss_bytes": 17174528,
+              "peak_rss_bytes": 17174528
+            },
+            "input_ready": {
+              "prepare_ns": 900900,
+              "rss_bytes": 17313792,
+              "peak_rss_bytes": 17313792
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                6205200,
+                6231300,
+                6231100,
+                6214000,
+                6221500,
+                6240800,
+                6235200,
+                6252900,
+                6228200,
+                6236200,
+                6257400
+              ],
+              "rss_bytes": 17334272,
+              "peak_rss_bytes": 17334272
+            },
+            "result": {
+              "lines": 33,
+              "sha256": "77f22957bedc755320c53151196726ead356c38581d83643403de3725c794703"
+            }
+          }
+        ],
+        "Java": [
+          {
+            "round": 1,
+            "runtime_ready": {
+              "pid": 78020,
+              "launch_to_ready_ns": 119361700,
+              "rss_bytes": 48156672,
+              "peak_rss_bytes": 48156672
+            },
+            "input_ready": {
+              "prepare_ns": 31762900,
+              "rss_bytes": 59428864,
+              "peak_rss_bytes": 59428864
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                502000,
+                505700,
+                551100,
+                498100,
+                526800,
+                507100,
+                512200,
+                497700,
+                477800,
+                476600,
+                494900
+              ],
+              "rss_bytes": 70701056,
+              "peak_rss_bytes": 70701056
+            },
+            "result": {
+              "lines": 33,
+              "sha256": "77f22957bedc755320c53151196726ead356c38581d83643403de3725c794703"
+            }
+          },
+          {
+            "round": 2,
+            "runtime_ready": {
+              "pid": 71188,
+              "launch_to_ready_ns": 124171500,
+              "rss_bytes": 47960064,
+              "peak_rss_bytes": 47960064
+            },
+            "input_ready": {
+              "prepare_ns": 30924500,
+              "rss_bytes": 59617280,
+              "peak_rss_bytes": 59617280
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                621700,
+                884700,
+                642100,
+                631300,
+                595100,
+                603300,
+                836500,
+                934900,
+                578800,
+                1421000,
+                1002800
+              ],
+              "rss_bytes": 70615040,
+              "peak_rss_bytes": 71643136
+            },
+            "result": {
+              "sha256": "77f22957bedc755320c53151196726ead356c38581d83643403de3725c794703",
+              "lines": 33
+            }
+          },
+          {
+            "round": 3,
+            "runtime_ready": {
+              "pid": 80612,
+              "launch_to_ready_ns": 118385400,
+              "rss_bytes": 48062464,
+              "peak_rss_bytes": 48062464
+            },
+            "input_ready": {
+              "prepare_ns": 29485700,
+              "rss_bytes": 58986496,
+              "peak_rss_bytes": 58986496
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                589700,
+                592500,
+                645700,
+                589400,
+                588300,
+                600400,
+                596800,
+                633400,
+                598600,
+                642000,
+                598100
+              ],
+              "rss_bytes": 71962624,
+              "peak_rss_bytes": 71962624
+            },
+            "result": {
+              "sha256": "77f22957bedc755320c53151196726ead356c38581d83643403de3725c794703",
+              "lines": 33
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "rows_4096",
+      "rows": 4096,
+      "suitable_rows": 1024,
+      "batch_calls": 8,
+      "requested_units": 1537,
+      "input_sha256": "8aaa02ceec10fd27756e16bdf17bbde3befea46283c9f6b342b15d2b28697efa",
+      "expected_result": {
+        "lines": 513,
+        "sha256": "0f036f166689f0744936093e500acc70315b26c63bd7534e5e46966de3e76ee4"
+      },
+      "summary": {
+        "Python": {
+          "median_ns": 1394512.5,
+          "q1_ns": 1374825.0,
+          "q3_ns": 1430612.5,
+          "min_ns": 1361912.5,
+          "max_ns": 1443550.0,
+          "median_runtime_rss_bytes": 17342464,
+          "median_input_rss_bytes": 19136512,
+          "median_peak_rss_bytes": 20144128
+        },
+        "Java": {
+          "median_ns": 252600.0,
+          "q1_ns": 162362.5,
+          "q3_ns": 429925.0,
+          "min_ns": 117287.5,
+          "max_ns": 683612.5,
+          "median_runtime_rss_bytes": 48205824,
+          "median_input_rss_bytes": 92946432,
+          "median_peak_rss_bytes": 99373056
+        }
+      },
+      "trials": {
+        "Python": [
+          {
+            "round": 1,
+            "runtime_ready": {
+              "pid": 80620,
+              "launch_to_ready_ns": 88805800,
+              "rss_bytes": 17403904,
+              "peak_rss_bytes": 17403904
+            },
+            "input_ready": {
+              "prepare_ns": 14977600,
+              "rss_bytes": 19189760,
+              "peak_rss_bytes": 20209664
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                10998600,
+                11137400,
+                11074400,
+                10963300,
+                10935100,
+                10913500,
+                10918000,
+                10929400,
+                10913800,
+                10895300,
+                10899900
+              ],
+              "rss_bytes": 19488768,
+              "peak_rss_bytes": 20209664
+            },
+            "result": {
+              "lines": 513,
+              "sha256": "0f036f166689f0744936093e500acc70315b26c63bd7534e5e46966de3e76ee4"
+            }
+          },
+          {
+            "round": 2,
+            "runtime_ready": {
+              "pid": 41728,
+              "launch_to_ready_ns": 87655700,
+              "rss_bytes": 17342464,
+              "peak_rss_bytes": 17342464
+            },
+            "input_ready": {
+              "prepare_ns": 9133900,
+              "rss_bytes": 19136512,
+              "peak_rss_bytes": 20144128
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                11170300,
+                11122500,
+                11144000,
+                11143900,
+                11156100,
+                11160800,
+                11126900,
+                11116800,
+                11158100,
+                11199100,
+                11205300
+              ],
+              "rss_bytes": 19439616,
+              "peak_rss_bytes": 20144128
+            },
+            "result": {
+              "lines": 513,
+              "sha256": "0f036f166689f0744936093e500acc70315b26c63bd7534e5e46966de3e76ee4"
+            }
+          },
+          {
+            "round": 3,
+            "runtime_ready": {
+              "pid": 30220,
+              "launch_to_ready_ns": 94219600,
+              "rss_bytes": 17334272,
+              "peak_rss_bytes": 17334272
+            },
+            "input_ready": {
+              "prepare_ns": 9116500,
+              "rss_bytes": 19070976,
+              "peak_rss_bytes": 19640320
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                11517100,
+                11503500,
+                11533400,
+                11518200,
+                11477800,
+                11443500,
+                11473500,
+                11486500,
+                11444900,
+                11548400,
+                11423800
+              ],
+              "rss_bytes": 19554304,
+              "peak_rss_bytes": 19640320
+            },
+            "result": {
+              "lines": 513,
+              "sha256": "0f036f166689f0744936093e500acc70315b26c63bd7534e5e46966de3e76ee4"
+            }
+          }
+        ],
+        "Java": [
+          {
+            "round": 1,
+            "runtime_ready": {
+              "pid": 60044,
+              "launch_to_ready_ns": 121285500,
+              "rss_bytes": 48009216,
+              "peak_rss_bytes": 48009216
+            },
+            "input_ready": {
+              "prepare_ns": 112833600,
+              "rss_bytes": 92946432,
+              "peak_rss_bytes": 92946432
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                2880400,
+                5468900,
+                1901600,
+                2006600,
+                1569800,
+                1562100,
+                2373300,
+                1436200,
+                948400,
+                1298900,
+                938300
+              ],
+              "rss_bytes": 93196288,
+              "peak_rss_bytes": 100446208
+            },
+            "result": {
+              "sha256": "0f036f166689f0744936093e500acc70315b26c63bd7534e5e46966de3e76ee4",
+              "lines": 513
+            }
+          },
+          {
+            "round": 2,
+            "runtime_ready": {
+              "pid": 81048,
+              "launch_to_ready_ns": 118149600,
+              "rss_bytes": 48205824,
+              "peak_rss_bytes": 48205824
+            },
+            "input_ready": {
+              "prepare_ns": 106702500,
+              "rss_bytes": 93986816,
+              "peak_rss_bytes": 95346688
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                1521700,
+                4153800,
+                2269400,
+                4116200,
+                3636800,
+                3867100,
+                3855900,
+                3439400,
+                3610800,
+                3331100,
+                2690700
+              ],
+              "rss_bytes": 99340288,
+              "peak_rss_bytes": 99373056
+            },
+            "result": {
+              "lines": 513,
+              "sha256": "0f036f166689f0744936093e500acc70315b26c63bd7534e5e46966de3e76ee4"
+            }
+          },
+          {
+            "round": 3,
+            "runtime_ready": {
+              "pid": 79396,
+              "launch_to_ready_ns": 118982700,
+              "rss_bytes": 48209920,
+              "peak_rss_bytes": 48209920
+            },
+            "input_ready": {
+              "prepare_ns": 108139900,
+              "rss_bytes": 90689536,
+              "peak_rss_bytes": 90689536
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                1069300,
+                3734500,
+                1118100,
+                1103100,
+                1246000,
+                1087600,
+                1078000,
+                1339800,
+                2020800,
+                2597000,
+                3177800
+              ],
+              "rss_bytes": 95744000,
+              "peak_rss_bytes": 97927168
+            },
+            "result": {
+              "lines": 513,
+              "sha256": "0f036f166689f0744936093e500acc70315b26c63bd7534e5e46966de3e76ee4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "rows_65536",
+      "rows": 65536,
+      "suitable_rows": 16384,
+      "batch_calls": 1,
+      "requested_units": 24577,
+      "input_sha256": "00f30bfa4e85a4f68990806d4362f92fdd4378ddea5fb739dee052e17e7a0d56",
+      "expected_result": {
+        "lines": 8193,
+        "sha256": "47a1f423b557d690bb45b8ab1f92a304362fb995806d7486bdb52fe99bd2f3f7"
+      },
+      "summary": {
+        "Python": {
+          "median_ns": 29958900.0,
+          "q1_ns": 28275100.0,
+          "q3_ns": 31534900.0,
+          "min_ns": 26676100.0,
+          "max_ns": 32584700.0,
+          "median_runtime_rss_bytes": 17313792,
+          "median_input_rss_bytes": 45768704,
+          "median_peak_rss_bytes": 54554624
+        },
+        "Java": {
+          "median_ns": 3384600.0,
+          "q1_ns": 3046700.0,
+          "q3_ns": 3778100.0,
+          "min_ns": 2746500.0,
+          "max_ns": 4456300.0,
+          "median_runtime_rss_bytes": 47542272,
+          "median_input_rss_bytes": 304386048,
+          "median_peak_rss_bytes": 308760576
+        }
+      },
+      "trials": {
+        "Python": [
+          {
+            "round": 1,
+            "runtime_ready": {
+              "pid": 79348,
+              "launch_to_ready_ns": 99775700,
+              "rss_bytes": 17121280,
+              "peak_rss_bytes": 17121280
+            },
+            "input_ready": {
+              "prepare_ns": 155476000,
+              "rss_bytes": 45744128,
+              "peak_rss_bytes": 54530048
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                31594000,
+                31534900,
+                29163300,
+                29094900,
+                29978000,
+                29958900,
+                30112900,
+                32112400,
+                31897300,
+                30997900,
+                31065200
+              ],
+              "rss_bytes": 49750016,
+              "peak_rss_bytes": 54530048
+            },
+            "result": {
+              "lines": 8193,
+              "sha256": "47a1f423b557d690bb45b8ab1f92a304362fb995806d7486bdb52fe99bd2f3f7"
+            }
+          },
+          {
+            "round": 2,
+            "runtime_ready": {
+              "pid": 20164,
+              "launch_to_ready_ns": 94940600,
+              "rss_bytes": 17387520,
+              "peak_rss_bytes": 17387520
+            },
+            "input_ready": {
+              "prepare_ns": 137460700,
+              "rss_bytes": 45768704,
+              "peak_rss_bytes": 54554624
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                27531900,
+                27242700,
+                26710900,
+                26676100,
+                26814300,
+                28610400,
+                28413400,
+                27178300,
+                27145800,
+                26884400,
+                28275100
+              ],
+              "rss_bytes": 49696768,
+              "peak_rss_bytes": 54554624
+            },
+            "result": {
+              "lines": 8193,
+              "sha256": "47a1f423b557d690bb45b8ab1f92a304362fb995806d7486bdb52fe99bd2f3f7"
+            }
+          },
+          {
+            "round": 3,
+            "runtime_ready": {
+              "pid": 60848,
+              "launch_to_ready_ns": 84546400,
+              "rss_bytes": 17313792,
+              "peak_rss_bytes": 17313792
+            },
+            "input_ready": {
+              "prepare_ns": 146538600,
+              "rss_bytes": 46112768,
+              "peak_rss_bytes": 54898688
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                29540700,
+                32099100,
+                32584700,
+                32501200,
+                30423100,
+                30000300,
+                29281200,
+                29605300,
+                30696500,
+                31667000,
+                32178100
+              ],
+              "rss_bytes": 49688576,
+              "peak_rss_bytes": 54898688
+            },
+            "result": {
+              "lines": 8193,
+              "sha256": "47a1f423b557d690bb45b8ab1f92a304362fb995806d7486bdb52fe99bd2f3f7"
+            }
+          }
+        ],
+        "Java": [
+          {
+            "round": 1,
+            "runtime_ready": {
+              "pid": 81288,
+              "launch_to_ready_ns": 121433800,
+              "rss_bytes": 48525312,
+              "peak_rss_bytes": 48525312
+            },
+            "input_ready": {
+              "prepare_ns": 406190600,
+              "rss_bytes": 304152576,
+              "peak_rss_bytes": 304152576
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                3241600,
+                4075300,
+                4456300,
+                4131600,
+                3494300,
+                3430200,
+                3364300,
+                3226400,
+                3051900,
+                2881100,
+                2978300
+              ],
+              "rss_bytes": 288854016,
+              "peak_rss_bytes": 308760576
+            },
+            "result": {
+              "sha256": "47a1f423b557d690bb45b8ab1f92a304362fb995806d7486bdb52fe99bd2f3f7",
+              "lines": 8193
+            }
+          },
+          {
+            "round": 2,
+            "runtime_ready": {
+              "pid": 79916,
+              "launch_to_ready_ns": 131192100,
+              "rss_bytes": 47366144,
+              "peak_rss_bytes": 47366144
+            },
+            "input_ready": {
+              "prepare_ns": 428268200,
+              "rss_bytes": 336838656,
+              "peak_rss_bytes": 336838656
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                4156400,
+                3783900,
+                3342700,
+                3007400,
+                2964300,
+                2964800,
+                2932100,
+                3046700,
+                4053400,
+                3403400,
+                3316200
+              ],
+              "rss_bytes": 343015424,
+              "peak_rss_bytes": 351342592
+            },
+            "result": {
+              "sha256": "47a1f423b557d690bb45b8ab1f92a304362fb995806d7486bdb52fe99bd2f3f7",
+              "lines": 8193
+            }
+          },
+          {
+            "round": 3,
+            "runtime_ready": {
+              "pid": 55404,
+              "launch_to_ready_ns": 116673400,
+              "rss_bytes": 47542272,
+              "peak_rss_bytes": 47542272
+            },
+            "input_ready": {
+              "prepare_ns": 404433700,
+              "rss_bytes": 304386048,
+              "peak_rss_bytes": 304402432
+            },
+            "selection_done": {
+              "sample_batch_ns": [
+                3595300,
+                3648600,
+                3778100,
+                3835500,
+                3979700,
+                3594200,
+                3456300,
+                3384600,
+                3201100,
+                2929200,
+                2746500
+              ],
+              "rss_bytes": 288755712,
+              "peak_rss_bytes": 306921472
+            },
+            "result": {
+              "lines": 8193,
+              "sha256": "47a1f423b557d690bb45b8ab1f92a304362fb995806d7486bdb52fe99bd2f3f7"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
