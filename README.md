@@ -94,3 +94,7 @@ Remove-Item Env:WAREHOUSE_DB_PATH
 [Схема SQLite](db/schema.sql) задаёт структуру журнала движений. [Сценарии проверки](docs/14-warehouse-verification.md) охватывают работу с документами и остатками.
 
 Для проверки границы запустите `python -m algorithms.demo_fifo 17`, затем повторите с количеством 18. В первом случае доступны все 17 фильтров по договору, во втором не хватает одной штуки. Оба случая проверяет команда `python -m unittest tests.test_demo_fifo`.
+
+### Подготовка отчёта · 15–21 декабря
+
+Для демонстрации пройдите путь от [приёмки](docs/13-warehouse-receipt.png) к [листу отбора](docs/13-warehouse-picking.png) и [проверке нехватки](docs/13-warehouse-shortage.png). В [сравнении реализаций](docs/15-fifo-comparison.md) приведены результаты замеров. Материалы для выступления на английском языке собраны в [разделе защиты](docs/16-warehouse-defense.md).
